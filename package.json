@@ -1,0 +1,64 @@
+{
+  "name": "digital-store",
+<<<<<<< HEAD
+  "version": "1.0.0",
+  "description": "Интернет-магазин электроники — Практические занятия 1-12, Фронтенд и бэкенд разработка",
+  "main": "server.js",
+  "scripts": {
+    "start:server": "node server.js",
+    "start:client": "npx http-server public -p 3001 -c-1",
+    "sass": "sass styles.scss public/styles.css --style compressed --quiet",
+    "dev": "npm run sass && node server.js"
+=======
+  "version": "2.1.0",
+  "description": "Интернет-магазин электроники — Практические занятия 1-23 (включая П21 Load Balancer)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start:server": "node server.js",
+    "dev:server": "node server.js",
+    "dev:client": "vite",
+    "dev": "concurrently \"node server.js\" \"vite\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sass": "sass styles.scss public/styles.css --style compressed --quiet",
+    "docker:certs": "sh nginx/generate-certs.sh",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f backend1 backend2 backend3",
+    "docker:scale": "docker-compose up --scale backend1=1 --scale backend2=1 --scale backend3=1 --build",
+    "lb:test": "for i in 1 2 3 4 5 6; do curl -sk https://localhost/health | python3 -c \"import sys,json; d=json.load(sys.stdin); print(f'→ instance {d[\\\"instance\\\"]}')\"; done"
+>>>>>>> feb44c1 (init)
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "nanoid": "^3.3.7",
+    "cors": "^2.8.5",
+    "jsonwebtoken": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "swagger-jsdoc": "^6.2.0",
+<<<<<<< HEAD
+    "swagger-ui-express": "^5.0.0"
+  },
+  "devDependencies": {
+    "sass": "^1.70.0"
+  }
+}
+=======
+    "swagger-ui-express": "^5.0.0",
+    "graphql": "^16.8.1"
+  },
+  "devDependencies": {
+    "sass": "^1.70.0",
+    "vite": "^5.2.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "rollup-plugin-visualizer": "^5.12.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "axios": "^1.6.0",
+    "@apollo/client": "^3.10.0",
+    "graphql": "^16.8.1",
+    "concurrently": "^8.2.0"
+  }
+}
+>>>>>>> feb44c1 (init)
